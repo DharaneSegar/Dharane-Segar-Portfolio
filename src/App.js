@@ -1,3 +1,4 @@
+import "./style.css";
 import React, { useState } from "react";
 import { FiArrowDownRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMenu, FiX, FiExternalLink, FiAward, FiBookOpen, FiCode } from "react-icons/fi";
 import portrait from "./Assets/Dharane.png";
