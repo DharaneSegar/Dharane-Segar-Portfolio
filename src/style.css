@@ -88,3 +88,44 @@
 @keyframes tagBob{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @media(max-width:900px){.orbit-chip-one{left:-4%}.orbit-chip-two{right:-3%}.orbit-chip-three{left:5%}}
 @media(prefers-reduced-motion:reduce){.portrait-orbit,.portrait-particle,.tag-top,.tag-bottom{animation:none!important}}
+
+
+/* 2027 interactive portfolio refresh */
+:root{--bg:#070b14;--ink:#edf4ff;--cyan:#71e7f3;--blue:#8298ff}
+body{cursor:default}
+.topbar{position:fixed;background:rgba(6,11,21,.72);backdrop-filter:blur(22px);border-bottom:1px solid #8db5ff20}
+.logo-mark{position:relative;width:43px;height:43px;display:grid;place-items:center;border:1px solid #75dff05c;border-radius:13px;background:linear-gradient(145deg,#1b3152,#0b1425);box-shadow:0 0 24px #63d8ef20;transform:rotate(-7deg);transition:transform .35s,box-shadow .35s}
+.logo-mark i,.logo-mark b{position:absolute;font:700 17px var(--font);font-style:normal;letter-spacing:-2px}
+.logo-mark i{transform:translate(-5px,-2px);color:#eaf2ff}.logo-mark b{transform:translate(5px,5px);color:var(--cyan)}
+.logo-mark small{position:absolute;right:-6px;top:-8px;color:#b8c7ff;font-size:13px;animation:logoOrbit 7s linear infinite}
+.wordmark:hover .logo-mark{transform:rotate(0) scale(1.08);box-shadow:0 0 30px #63d8ef50}
+.hero{min-height:850px;background:radial-gradient(ellipse at var(--mx,75%) var(--my,45%),#335c9b35,transparent 36%),linear-gradient(120deg,#070b14,#0b1730 65%,#101b32)}
+.hero-inner{min-height:850px}
+.hero-summary{font:500 12px/2 'DM Mono',monospace;letter-spacing:.025em;color:#b9c9e4}
+.hero-summary span{color:var(--cyan);padding:0 5px}
+.hero-visual{perspective:1000px;transform-style:preserve-3d}
+.hero-visual:before{content:"";position:absolute;inset:8% 2%;border-radius:50%;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#70dff326,transparent 55%);filter:blur(18px);pointer-events:none}
+.portrait-frame{transition:transform .25s ease-out;transform:translate3d(calc((var(--mx,50%) - 50%) * .06),calc((var(--my,50%) - 50%) * .06),20px) rotateY(calc((var(--mx,50%) - 50%) * .035deg)) rotateX(calc((50% - var(--my,50%)) * .035deg))}
+.visual-label{position:absolute;z-index:6;color:#8fa9cf;font:500 8px 'DM Mono',monospace;letter-spacing:.16em;border-left:1px solid var(--cyan);padding:7px 10px;background:#0a1425b8;backdrop-filter:blur(10px)}
+.label-a{left:0;top:24%;animation:labelFloat 6s ease-in-out infinite}.label-b{right:0;bottom:23%;animation:labelFloat 7s ease-in-out infinite reverse}
+.portrait-orbit{border-radius:7px;box-shadow:0 8px 30px #0005,0 0 22px #66e4f51c}
+.hero-grid{background-size:44px 44px;opacity:.35}
+.hero-bottom{font-size:8px}
+.nav-links a{position:relative}.nav-links>a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--cyan);transition:right .25s}.nav-links>a:hover:after{right:0}
+.section-head h2{max-width:720px}
+.project{transform-style:preserve-3d;perspective:900px}
+.project-visual{border-radius:10px;background:#101d32}
+.project-visual img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.project:hover .project-visual img{transform:scale(1.07);filter:saturate(1.2) contrast(1.04)}
+.project h3{letter-spacing:-.035em}
+.project-more{border-bottom:1px solid #3b627e;padding-bottom:5px}
+.skill-card{border-radius:9px;position:relative;overflow:hidden}
+.skill-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#76e5f30d 50%,transparent 75%);transform:translateX(-120%);transition:transform .8s}
+.skill-card:hover:before{transform:translateX(120%)}
+.education-card,.cert-card{border-radius:9px}
+.honours{border-radius:9px;overflow:hidden}
+.contact-section{background:radial-gradient(ellipse at 75% 30%,#254c7c 0,transparent 40%),#08111f}
+.footer .logo-mark{width:37px;height:37px}
+@keyframes logoOrbit{to{transform:rotate(360deg)}}@keyframes labelFloat{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-12px);opacity:1}}
+@media(max-width:680px){.hero,.hero-inner{min-height:0}.hero-inner{padding-top:100px}.hero-visual{height:430px}.label-a{left:0}.label-b{right:0}.hero-summary{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.logo-mark small,.visual-label{animation:none!important}}
