@@ -26,26 +26,11 @@ const skillGroups = [
 ];
 const certifications = [
  ["Hugging Face Agents Course","Hugging Face","Dec 2026","https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/DharaneS/2026-12-24.png"],
- ["AI Fundamentals: Foundations for Understanding AI","IBM","Dec 2026","https://www.credly.com/badges/67da1414-9b9b-410e-95e8-5a95b9424dad/linked_in_profile"],
- ["Cloud Computing Fundamentals","IBM","Dec 2026","https://www.credly.com/badges/16cd837c-d8ef-44b8-bc19-1bbae481281d/public_url"],
- ["Claude Code in Action","Anthropic","Dec 2026","https://academy.claude.com/verify/63d72b60d38cace0f5763294975d2220"],
- ["Claude Code 101","Anthropic","Dec 2026","https://academy.claude.com/verify/fb85d3c82b09d963e72ccb30fcbff49f"],
  ["Model Context Protocol: Advanced Topics","Anthropic","Dec 2026","https://academy.claude.com/verify/c7625f56bfc3d3f4622628f03d1278e3"],
- ["Foundation of Prompt Engineering","AWS","Oct 2026",""],
- ["Essentials of Prompt Engineering","AWS","Oct 2026",""],
+ ["Claude Code in Action","Anthropic","Dec 2026","https://academy.claude.com/verify/63d72b60d38cace0f5763294975d2220"],
+ ["AI Fundamentals: Foundations for Understanding AI","IBM","Dec 2026","https://www.credly.com/badges/67da1414-9b9b-410e-95e8-5a95b9424dad/linked_in_profile"],
  ["Fundamentals of Generative AI","AWS","Jul 2026",""],
- ["AWS Technical Essentials","AWS","Jul 2026",""],
- ["AWS Cloud Practitioner Essentials","AWS","Jul 2026",""],
- ["Automate Development Tasks Using GitHub Actions","Microsoft","Jul 2026","https://learn.microsoft.com/api/achievements/share/en-us/DharaneSegar-0155/EG6WHG5P?sharingId=30133B06F7E11B18"],
- ["Introduction to Cloud Infrastructure: Cloud Concepts","Microsoft","Jul 2026","https://learn.microsoft.com/api/achievements/share/en-us/DharaneSegar-0155/2TSUUWYV?sharingId=30133B06F7E11B18"],
- ["Introduction to Cloud Infrastructure: Azure Management & Governance","Microsoft","Jul 2026","https://learn.microsoft.com/api/achievements/share/en-us/DharaneSegar-0155/FEPSTUQX?sharingId=30133B06F7E11B18"],
- ["Introduction to Kubernetes","Alison","Jul 2025",""],
- ["Research Paper Presentation: BioMentor","ICCCNT","Jul 2025",""],
- ["Python (Basic)","HackerRank","Oct 2024","https://www.hackerrank.com/certificates/aa693065e621"],
- ["DevOps Fundamentals","Alison","Oct 2024",""],
- ["A Beginner's Guide to ERP Systems","Alison","Aug 2024",""],
- ["Certificate Program in IT Applications","SLIIT","2018",""],
- ["Incident Management","GTN Learning Academy","Jan 2026",""]
+ ["Automate Development Tasks Using GitHub Actions","Microsoft","Jul 2026","https://learn.microsoft.com/api/achievements/share/en-us/DharaneSegar-0155/EG6WHG5P?sharingId=30133B06F7E11B18"]
 ];
 const nav = [["About","#about"],["Experience","#experience"],["Projects","#projects"],["Research","#research"],["Toolkit","#skills"],["Credentials","#credentials"]];
 function SectionHead({kicker,title,sub}) { return <div className="section-head"><span className="kicker">{kicker}</span><h2>{title}</h2>{sub && <p>{sub}</p>}</div>; }
