@@ -1,116 +1,62 @@
 import "./style.css";
 import React, { useState } from "react";
-import { FiArrowDownRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMenu, FiX, FiExternalLink, FiAward, FiBookOpen, FiCode } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowDownRight, FiGithub, FiLinkedin, FiMenu, FiX, FiExternalLink, FiAward, FiBookOpen, FiCode, FiCpu, FiLayers, FiUsers, FiBriefcase, FiDownload, FiMapPin } from "react-icons/fi";
 import portrait from "./Assets/Dharane.png";
+import cv from "./Assets/Dharane Segar CV.pdf";
 import bioMentor from "./Assets/Projects/BioMentor.jpg";
 import solarFlare from "./Assets/Projects/SolarFlare.webp";
 import learnHub from "./Assets/Projects/LearnHub.webp";
 import iCorner from "./Assets/Projects/iCorner.avif";
+import chatbot from "./Assets/Projects/Chatbot.jpg";
+import natureAR from "./Assets/Projects/NatureAR.png";
+import cloud from "./Assets/Projects/Cloud.webp";
+import nasa from "./Assets/Projects/NASA.png";
 
 const github = "https://github.com/DharaneSegar";
 const linkedin = "https://www.linkedin.com/in/dharane-segar/";
 const projects = [
- {number:"01",name:"BioMentor",category:"AI · NLP · Research",image:bioMentor,description:"An AI-powered learning platform for Sri Lankan A/L Biology students. My work focused on transformer-based summarisation, retrieval-augmented generation, multilingual notes and text-to-speech support.",stack:["Python","Flan-T5","RAG","FAISS","gTTS"],link:"https://github.com/DharaneSegar/BioMentor-Summarization-Module"},
- {number:"02",name:"Solar Flare",category:"Computer Vision · Full Stack",image:solarFlare,description:"A virtual try-on experience for an optical store, allowing customers to preview eyewear using a device camera and computer-vision-based face tracking.",stack:["React","Node.js","OpenCV","MongoDB"],link:"https://github.com/DharaneSegar/Solar-Flare"},
- {number:"03",name:"LearnHub",category:"Web · Microservices",image:learnHub,description:"A course platform supporting learners, instructors and administrators, with course discovery, enrolment and learning progress workflows.",stack:["React","Node.js","MongoDB","Docker"],link:"https://github.com/DharaneSegar/Educational-Platform-for-Online-Learning"},
- {number:"04",name:"iCorner",category:"E-commerce · Web & Mobile",image:iCorner,description:"A multi-vendor e-commerce solution combining a web administration portal with an Android customer application for browsing, ordering and tracking purchases.",stack:["C#","ASP.NET","React","MongoDB","Android"],link:"https://github.com/DharaneSegar/iCorner"}
+ {number:"01",name:"BioMentor",kind:"AI / NLP / Research",image:bioMentor,description:"A student-centred A/L Biology learning platform. The AI work explored transformer-based summarisation, retrieval-augmented generation, FAISS-powered retrieval, multilingual learning notes and text-to-speech.",stack:["Python","Flan-T5","Transformers","RAG","FAISS","gTTS"],url:"https://github.com/DharaneSegar/BioMentor-Summarization-Module",featured:true},
+ {number:"02",name:"Solar Flare",kind:"Computer Vision / Virtual Try-On",image:solarFlare,description:"A virtual eyewear try-on concept that brings computer vision into an online shopping experience, helping customers preview frames using a camera-based interface.",stack:["React","Node.js","OpenCV","MongoDB"],url:"https://github.com/DharaneSegar/Solar-Flare",featured:true},
+ {number:"03",name:"CTSE Lecture Chatbot",kind:"Applied AI / Cloud",image:chatbot,description:"A conversational learning project exploring how students can interact with lecture material through a chatbot interface.",stack:["AI","NLP","Cloud","Web"],url:github,featured:true},
+ {number:"04",name:"AR Nature Explorer",kind:"Augmented Reality",image:natureAR,description:"An interactive exploration project combining mobile experiences and augmented reality to make nature discovery more engaging.",stack:["AR","Mobile","Interactive UX"],url:github,featured:true},
+ {number:"05",name:"LearnHub",kind:"Full-Stack / Microservices",image:learnHub,description:"An online learning platform concept with learner, instructor and administration workflows, built as a collaborative full-stack engineering project.",stack:["React","Node.js","MongoDB","Docker"],url:"https://github.com/DharaneSegar/Educational-Platform-for-Online-Learning",featured:true},
+ {number:"06",name:"iCorner",kind:"E-Commerce / Web & Mobile",image:iCorner,description:"A multi-vendor commerce solution bringing together a web experience and an Android application for customer-facing shopping workflows.",stack:["C#","ASP.NET","React","MongoDB","Android"],url:"https://github.com/DharaneSegar/iCorner",featured:true},
+ {number:"07",name:"Cloud & Microservices",kind:"Cloud Engineering",image:cloud,description:"Academic engineering work exploring the deployment and integration of microservice-based applications on cloud infrastructure.",stack:["Azure","Docker","Microservices","CI/CD"],url:github},
+ {number:"08",name:"NASA API Explorer",kind:"API Integration",image:nasa,description:"A data-driven application exploring the integration and presentation of information from NASA's public APIs.",stack:["REST APIs","JavaScript","Web"],url:github}
 ];
-const skills = [
- {group:"Languages",items:["Java","Python","JavaScript","TypeScript","SQL","C#"]},
- {group:"Frontend",items:["React.js","Next.js","Redux","Material UI","HTML & CSS"]},
- {group:"Backend & APIs",items:["Spring Boot","GraphQL","Node.js","REST APIs","FastAPI"]},
- {group:"Data & AI",items:["PostgreSQL","MongoDB","PyTorch","Transformers","RAG","FAISS"]},
- {group:"Tools & Platforms",items:["Docker","Git","Postman","Azure","Vercel","WSO2"]}
+const skillGroups = [
+ {name:"Programming languages",icon:FiCode,items:["Java","Python","JavaScript","TypeScript","C#","C++","Kotlin","Dart","PHP","Ballerina","SQL"]},
+ {name:"Frontend & mobile",icon:FiLayers,items:["React.js","Next.js","Redux","Material UI","React Bootstrap","HTML5","CSS3","Bootstrap","Android","Responsive UI"]},
+ {name:"Backend & API engineering",icon:FiCpu,items:["Spring Boot","Spring Framework","Node.js","Express.js","FastAPI","ASP.NET","GraphQL","DGS","REST APIs","WSO2 Micro Integrator","WSO2 API Manager"]},
+ {name:"AI, ML & data",icon:FiCpu,items:["Machine Learning","Deep Learning","Natural Language Processing","Computer Vision","Transformers","Hugging Face","PyTorch","Flan-T5","RAG","FAISS","Text Summarisation","gTTS"]},
+ {name:"Databases & data stores",icon:FiLayers,items:["PostgreSQL","MySQL","MongoDB","Firebase","Relational Database Design","SQL Querying"]},
+ {name:"Cloud, DevOps & quality",icon:FiCode,items:["Docker","Kubernetes","Microsoft Azure","Vercel","Render","Git","GitHub","Postman","Selenium","Jest","Mocha","Snyk","API Testing","Production Support","CI/CD"]}
 ];
-function Heading({eyebrow,title,note}) { return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{note && <p>{note}</p>}</div>; }
-
-function App() {
- const [menuOpen,setMenuOpen] = useState(false);
- const closeMenu = () => setMenuOpen(false);
- const navItems = [["About","#about"],["Experience","#experience"],["Work","#work"],["Research","#research"],["Skills","#skills"]];
- return <div className="site-shell">
-  <header className="site-header">
-   <a className="brand" href="#top" onClick={closeMenu}>DS<span>.</span></a>
-   <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<FiX/>:<FiMenu/>}</button>
-   <nav className={menuOpen?"main-nav open":"main-nav"}>{navItems.map(([label,href])=><a key={href} href={href} onClick={closeMenu}>{label}</a>)}<a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <FiArrowUpRight/></a></nav>
-  </header>
-  <main id="top">
-   <section className="hero section-wrap">
-    <div className="hero-copy">
-     <div className="availability"><span className="availability-dot"/> SOFTWARE ENGINEER · COLOMBO, SRI LANKA</div>
-     <h1>Building useful<br/><span>things with code.</span></h1>
-     <p className="hero-intro">I'm Dharane, a Software Engineer with a strong foundation in software engineering and a growing focus on AI and machine learning.</p>
-     <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <FiArrowUpRight/></a><a className="text-link" href="#contact">Get in touch <FiArrowDownRight/></a></div>
-     <div className="hero-socials"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><FiGithub/></a><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FiLinkedin/></a></div>
-    </div>
-    <div className="hero-visual"><div className="portrait-frame"><img src={portrait} alt="Dharane Segar"/></div><div className="portrait-caption"><span>01 / INTRODUCTION</span><span>Curious by nature. Engineer by craft.</span></div><div className="hero-stamp"><FiCode/><span>Ideas into<br/>implementation</span></div></div>
-    <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><i/></a>
+const otherWork = ["Build Zone","Farm Connect","LuxuryX","MedPro","University Timetable Management System","Additional API and cloud experiments"];
+const nav = [["About","#about"],["Experience","#experience"],["Projects","#projects"],["Research","#research"],["Skills","#skills"],["Education","#education"]];
+function SectionHead({kicker,title,sub}) { return <div className="section-head"><span className="kicker">{kicker}</span><h2>{title}</h2>{sub && <p>{sub}</p>}</div>; }
+function App(){
+ const [open,setOpen]=useState(false);
+ const close=()=>setOpen(false);
+ return <div className="portfolio">
+  <header className="topbar"><a className="wordmark" href="#home">D<span>.</span>S</a><button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<FiX/>:<FiMenu/>}</button><nav className={open?"nav-links show":"nav-links"}>{nav.map(([t,h])=><a href={h} key={h} onClick={close}>{t}</a>)}<a className="nav-cta" href="#contact" onClick={close}>Let's connect <FiArrowUpRight/></a></nav></header>
+  <main id="home">
+   <section className="hero">
+    <div className="hero-inner wrap"><div className="hero-text"><div className="hero-overline"><span/> SOFTWARE ENGINEER · SRI LANKA</div><h1>Engineering ideas<br/><em>into impact.</em></h1><p className="hero-summary">I'm Dharane Segar — a Software Engineer, First Class Honours graduate and SLIIT Gold Medalist, building across software engineering while exploring the possibilities of AI and machine learning.</p><div className="hero-buttons"><a className="btn btn-blue" href="#projects">Explore selected work <FiArrowUpRight/></a><a className="btn btn-quiet" href={cv} target="_blank" rel="noreferrer">View CV <FiDownload/></a></div><div className="hero-links"><a href={linkedin} target="_blank" rel="noreferrer"><FiLinkedin/> LinkedIn</a><a href={github} target="_blank" rel="noreferrer"><FiGithub/> GitHub</a><span><FiMapPin/> Colombo, Sri Lanka</span></div></div><div className="hero-photo"><div className="photo-backdrop"/><img src={portrait} alt="Portrait of Dharane Segar"/><div className="photo-label"><b>DS / 2027</b><span>Software · AI · Research</span></div><div className="photo-note"><FiAward/><span>First Class<br/>Honours Graduate</span></div></div><div className="hero-bottom"><span>01 — PROFILE</span><span>Curiosity. Craft. Continuous growth.</span></div></div>
    </section>
-
-   <section className="about-section section-wrap" id="about">
-    <div className="section-index">01 <span>ABOUT</span></div>
-    <div className="about-grid"><Heading eyebrow="A little about me" title={<>Engineering with<br/><em>purpose.</em></>}/><div className="about-copy">
-     <p className="lead">I enjoy turning complex problems into thoughtful, reliable software.</p>
-     <p>I'm currently a Software Engineer at GTN Technologies, contributing to the development and support of enterprise software. My experience spans frontend and backend engineering, API development, databases and production support.</p>
-     <p>Alongside my industry work, I explore artificial intelligence through projects and research in natural language processing, retrieval-augmented generation and computer vision. I'm especially interested in building intelligent systems that solve meaningful, real-world problems.</p>
-     <a className="inline-link" href={linkedin} target="_blank" rel="noreferrer">More about my journey <FiArrowUpRight/></a>
-    </div></div>
-    <div className="achievement-strip">
-     <div><FiAward/><strong>First Class Honours</strong><span>SLIIT · Software Engineering</span></div>
-     <div><FiAward/><strong>Gold Medalist</strong><span>Faculty of Computing · 2025</span></div>
-     <div><FiBookOpen/><strong>7× Dean's List</strong><span>Academic excellence</span></div>
-    </div>
-   </section>
-
-   <section className="experience-section section-wrap" id="experience">
-    <div className="section-index">02 <span>EXPERIENCE</span></div>
-    <Heading eyebrow="Where I've contributed" title="Experience" note="Learning, building and growing with teams that ship real software."/>
-    <div className="timeline">
-     <article className="timeline-item"><div className="timeline-date">NOV 2025 — PRESENT</div><div className="timeline-marker"/><div className="timeline-content"><div className="timeline-top"><div><h3>Software Engineer</h3><h4>GTN Technologies</h4></div><span className="work-type">FULL-TIME</span></div><p>Part of the Post Trade team, working on GTN Axis across development, testing, bug fixing and production support. Contributing to reliable software delivery in a financial technology environment.</p><div className="tag-list"><span>Java</span><span>Spring Boot</span><span>React</span><span>GraphQL</span><span>PostgreSQL</span></div></div></article>
-     <article className="timeline-item"><div className="timeline-date">AUG 2023 — JAN 2024</div><div className="timeline-marker"/><div className="timeline-content"><div className="timeline-top"><div><h3>Software Engineer Intern</h3><h4>WSO2</h4></div><span className="work-type">INTERNSHIP</span></div><p>Worked with the Engineering team on backend services and API-led integrations. Built and explored solutions using Ballerina and Spring Boot, and gained hands-on experience with Micro Integrator, API Manager, Docker and API testing.</p><div className="tag-list"><span>Ballerina</span><span>Spring Boot</span><span>WSO2 MI</span><span>API Manager</span><span>Docker</span></div></div></article>
-    </div>
-   </section>
-
-   <section className="work-section section-wrap" id="work">
-    <div className="section-index">03 <span>SELECTED WORK</span></div>
-    <Heading eyebrow="A few things I've built" title="Selected projects" note="A mix of industry-inspired engineering, academic work and AI experimentation."/>
-    <div className="project-grid">{projects.map(project=><article className="project-card" key={project.number}>
-     <div className="project-image"><img src={project.image} alt={project.name}/><span className="project-number">{project.number}</span></div>
-     <div className="project-meta">{project.category}</div><div className="project-title-row"><h3>{project.name}</h3><a href={project.link} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " on GitHub"}><FiArrowUpRight/></a></div>
-     <p>{project.description}</p><div className="tag-list">{project.stack.map(item=><span key={item}>{item}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">View project <FiExternalLink/></a>
-    </article>)}</div>
-    <div className="all-work-link"><a className="inline-link" href={github} target="_blank" rel="noreferrer">Explore more on GitHub <FiArrowUpRight/></a></div>
-   </section>
-
-   <section className="research-section section-wrap" id="research">
-    <div className="section-index">04 <span>RESEARCH</span></div>
-    <div className="research-layout"><Heading eyebrow="Research & publications" title={<>Curiosity beyond<br/><em>the code.</em></>} note="Exploring how AI can make learning more accessible and engaging."/>
-     <div className="publication-list">
-      <article className="publication"><span className="publication-type">CONFERENCE PAPER · 2026</span><h3>Empowering A/L Biology in Sri Lanka: BioMentor, a Student-Centric Platform for English-Medium Students</h3><p>D. Segar, S. Sivapalan, S. Srikanthan, G. A. Srirajan, S. Kasthuriarachchi & K. Rajendran</p><span className="publication-venue">Proceedings of the 16th ICCCNT 2025 · EPiC Series in Computing, Vol. 115, pp. 1876–1886</span><a className="inline-link" href="https://easychair.org/publications/paper/WRl7" target="_blank" rel="noreferrer">Read publication <FiArrowUpRight/></a></article>
-      <article className="publication"><span className="publication-type">JOURNAL ARTICLE · 2025</span><h3>BioMentor – Personalized E-Learning Platform for A/L Biology Students</h3><p>Research on a personalised digital learning experience designed around the needs of Advanced Level Biology students.</p><a className="inline-link" href="https://www.propulsiontechjournal.com/index.php/journal/article/view/9271" target="_blank" rel="noreferrer">Read publication <FiArrowUpRight/></a></article>
-      <article className="publication"><span className="publication-type">JOURNAL ARTICLE · 2023</span><h3>Enhancing E-Commerce Experience through Virtual Fitting Rooms</h3><p>Exploring virtual fitting technology as a way to make online shopping more interactive and personal.</p><a className="inline-link" href="https://propulsiontechjournal.com/index.php/journal/article/view/1385" target="_blank" rel="noreferrer">Read publication <FiArrowUpRight/></a></article>
-     </div>
-    </div>
-   </section>
-
-   <section className="skills-section section-wrap" id="skills">
-    <div className="section-index">05 <span>TOOLKIT</span></div>
-    <Heading eyebrow="Tools of the trade" title="Skills & technologies" note="Technologies I've worked with across professional, academic and personal projects."/>
-    <div className="skills-grid">{skills.map((group,index)=><article className="skill-group" key={group.group}><span className="skill-index">0{index+1}</span><h3>{group.group}</h3><div className="tag-list">{group.items.map(item=><span key={item}>{item}</span>)}</div></article>)}</div>
-   </section>
-
-   <section className="education-section section-wrap" id="education">
-    <div className="section-index">06 <span>EDUCATION</span></div>
-    <div className="education-card"><div className="education-icon"><FiBookOpen/></div><div><span className="eyebrow">2021 — 2025</span><h3>BSc (Hons) in Information Technology</h3><h4>Specialising in Software Engineering · SLIIT</h4><p>First Class Honours · CGPA 3.85 / 4.00</p></div><div className="education-award"><FiAward/><span>Gold Medal<br/>Academic Excellence · 2025</span></div></div>
-    <div className="award-note"><FiAward/><span><strong>Best Performance Award — Software Engineering (2025)</strong> · Awarded for academic performance in the Software Engineering specialisation.</span></div>
-   </section>
-
-   <section className="contact-section section-wrap" id="contact">
-    <div className="section-index">07 <span>CONTACT</span></div>
-    <div className="contact-panel"><span className="eyebrow">Have a project or opportunity in mind?</span><h2>Let's make something<br/><em>meaningful.</em></h2><p>I'm always happy to connect with people working on thoughtful products, software and AI-driven ideas.</p><div className="contact-actions"><a className="button button-light" href={linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <FiArrowUpRight/></a><a className="contact-social" href={github} target="_blank" rel="noreferrer"><FiGithub/> GitHub</a></div></div>
-   </section>
+   <section className="section wrap" id="about"><div className="section-no">01 / ABOUT</div><div className="about-layout"><SectionHead kicker="Beyond the job title" title={<>A software engineer<br/>with an AI mindset.</>}/><div className="about-body"><p className="intro">I care about building software that is useful, dependable and thoughtfully engineered.</p><p>I'm currently a Software Engineer at GTN Technologies, working with the Post Trade team on GTN Axis. My day-to-day experience spans development, testing, troubleshooting, bug fixing and production support in an enterprise fintech environment.</p><p>Before that, I was a Software Engineer Intern at WSO2, where I gained hands-on experience with backend development, integration solutions and API management using Ballerina, Spring Boot, WSO2 Micro Integrator and API Manager.</p><p>My academic and personal work has taken me into AI research — particularly transformer-based NLP, retrieval-augmented generation, summarisation and computer vision. My longer-term direction is to grow at the intersection of strong software engineering and intelligent systems.</p><a className="under-link" href={cv} target="_blank" rel="noreferrer">A closer look at my experience <FiArrowUpRight/></a></div></div><div className="stat-row"><div><strong>3.85<span>/4.00</span></strong><small>SLIIT CGPA</small></div><div><strong>7×</strong><small>DEAN'S LIST</small></div><div><strong>2</strong><small>ACADEMIC AWARDS</small></div><div><strong>AI + SE</strong><small>AREAS OF FOCUS</small></div></div></section>
+   <section className="section section-tint" id="experience"><div className="wrap"><div className="section-no">02 / EXPERIENCE</div><SectionHead kicker="Professional journey" title="Where I've been building" sub="From enterprise software delivery to integration engineering."/><div className="jobs">
+    <article className="job"><div className="job-date">NOV 2025 — PRESENT</div><div className="job-main"><div className="job-heading"><div><h3>Software Engineer</h3><h4>GTN Technologies · Post Trade Team</h4></div><span>FULL-TIME</span></div><p>Contributing to GTN Axis through feature development, testing, bug fixing and production support. Working in a collaborative fintech environment with a focus on maintaining and improving business-critical software.</p><div className="chips"><i>Java</i><i>Spring Boot</i><i>React</i><i>GraphQL / DGS</i><i>PostgreSQL</i><i>Testing & Support</i></div></div></article>
+    <article className="job"><div className="job-date">AUG 2023 — JAN 2024</div><div className="job-main"><div className="job-heading"><div><h3>Software Engineer Intern</h3><h4>WSO2 · Engineering Team</h4></div><span>6 MONTHS</span></div><p>Worked on backend services and API-led integration scenarios using Ballerina and Spring Boot. Gained practical exposure to WSO2 Micro Integrator and API Manager, Docker-based workflows, API testing, technical documentation and demonstrations involving banking and airline use cases.</p><div className="chips"><i>Ballerina</i><i>Spring Boot</i><i>WSO2 MI</i><i>API Manager</i><i>Docker</i><i>Postman</i></div></div></article>
+   </div></div></section>
+   <section className="section wrap" id="projects"><div className="section-no">03 / SELECTED WORK</div><SectionHead kicker="Selected engineering work" title="Projects with a purpose" sub="A cross-section of my work in AI, full-stack development, computer vision, cloud and API integration."/><div className="projects">{projects.map(p=><article className="project" key={p.number}><a className="project-visual" href={p.url} target="_blank" rel="noreferrer"><img src={p.image} alt={p.name}/><span>{p.number}</span><b><FiArrowUpRight/></b></a><div className="project-kind">{p.kind}</div><h3>{p.name}</h3><p>{p.description}</p><div className="chips">{p.stack.map(s=><i key={s}>{s}</i>)}</div><a className="project-more" href={p.url} target="_blank" rel="noreferrer">Explore project <FiExternalLink/></a></article>)}</div><div className="more-work"><span>MORE EXPLORATIONS</span><p>{otherWork.join(" · ")}</p><a className="under-link" href={github} target="_blank" rel="noreferrer">Browse my GitHub repositories <FiArrowUpRight/></a></div></section>
+   <section className="section section-dark" id="research"><div className="wrap"><div className="section-no">04 / RESEARCH</div><div className="research-layout"><SectionHead kicker="Research & publications" title={<>Questions that<br/><em>become research.</em></>} sub="Applying computing to learning, accessibility and interactive experiences."/><div className="papers"><article><span>CONFERENCE PAPER · ICCCNT 2025</span><h3>Empowering A/L Biology in Sri Lanka: BioMentor, a Student-Centric Platform for English-Medium Students</h3><p>D. Segar, S. Sivapalan, S. Srikanthan, G. A. Srirajan, S. Kasthuriarachchi & K. Rajendran</p><small>EPiC Series in Computing, Vol. 115, pp. 1876–1886</small><a href="https://easychair.org/publications/paper/WRl7" target="_blank" rel="noreferrer">Read paper <FiArrowUpRight/></a></article><article><span>JOURNAL ARTICLE · 2025</span><h3>BioMentor – Personalized E-Learning Platform for A/L Biology Students</h3><p>Research into a personalised digital learning experience designed around the needs of Advanced Level Biology students.</p><a href="https://www.propulsiontechjournal.com/index.php/journal/article/view/9271" target="_blank" rel="noreferrer">Read article <FiArrowUpRight/></a></article><article><span>JOURNAL ARTICLE · 2023</span><h3>Enhancing E-Commerce Experience through Virtual Fitting Rooms</h3><p>Exploring virtual fitting technology and computer vision to make online shopping more interactive and personal.</p><a href="https://propulsiontechjournal.com/index.php/journal/article/view/1385" target="_blank" rel="noreferrer">Read article <FiArrowUpRight/></a></article></div></div></div></section>
+   <section className="section wrap" id="skills"><div className="section-no">05 / TECHNICAL TOOLKIT</div><SectionHead kicker="Technologies & capabilities" title="The tools behind the work" sub="A curated overview of technologies and engineering areas represented across my professional, academic and personal projects. This is not intended as a verbatim export of every LinkedIn skill."/><div className="skill-grid">{skillGroups.map((g,i)=>{const Icon=g.icon;return <article className="skill-card" key={g.name}><div className="skill-card-head"><span>0{i+1}</span><Icon/><h3>{g.name}</h3></div><div className="chips">{g.items.map(s=><i key={s}>{s}</i>)}</div></article>})}</div></section>
+   <section className="section section-tint" id="education"><div className="wrap"><div className="section-no">06 / EDUCATION & RECOGNITION</div><SectionHead kicker="Academic foundation" title="Built on curiosity and consistency"/><div className="education-grid"><article className="education-card"><span className="edu-years">JUN 2021 — SEP 2025</span><h3>BSc (Hons) in Information Technology</h3><h4>Specialisation in Software Engineering · Sri Lanka Institute of Information Technology (SLIIT)</h4><div className="edu-result">FIRST CLASS HONOURS <b>·</b> CGPA 3.85 / 4.00</div><p>Year 4 GPA: 3.85 (Semester 1) and 4.00 (Semester 2).</p></article><article className="education-card"><span className="edu-years">JAN 2007 — OCT 2020</span><h3>Hindu Ladies' College</h3><h4>Colombo, Sri Lanka</h4><p>School education.</p></article></div><div className="honours"><div><FiAward/><div><b>Gold Medal for Academic Excellence</b><span>SLIIT · 2025 · Faculty of Computing</span></div></div><div><FiAward/><div><b>Best Performance Award — Software Engineering</b><span>2025 · Sponsored by GTN Technologies</span></div></div><div><FiAward/><div><b>Batch Top — Software Engineering</b><span>Academic distinction · SLIIT</span></div></div><div><FiBookOpen/><div><b>7-time Dean's List recipient</b><span>Across Years 1–4</span></div></div><div><FiAward/><div><b>Merit scholarships</b><span>Awarded in Y1S2, Y2S1 and Y3S2</span></div></div></div></div></section>
+   <section className="section wrap" id="community"><div className="section-no">07 / LEADERSHIP & COMMUNITY</div><div className="community-layout"><SectionHead kicker="Beyond coursework" title={<>Learning is better<br/>when shared.</>}/><div className="community-list"><article><FiUsers/><div><h3>Microsoft Club — Development Team</h3><p>Contributed as part of the SLIIT Microsoft Club development team.</p></div></article><article><FiUsers/><div><h3>ITP Guide 6.0 — Junior Guiding Session</h3><p>Shared guidance with junior students through a YouTube session supporting the ITP experience.</p></div></article><article><FiUsers/><div><h3>Mini Hackathon — Organising Team & Host</h3><p>Supported event organisation and took on hosting responsibilities for a student hackathon.</p></div></article><article><FiBookOpen/><div><h3>Final-year research</h3><p>Completed final-year research with an A grade, bringing together software engineering and applied AI.</p></div></article></div></div></section>
+   <section className="contact-section" id="contact"><div className="wrap contact-inner"><div className="section-no">08 / GET IN TOUCH</div><span className="kicker">Open to meaningful connections</span><h2>Let's build what<br/><em>comes next.</em></h2><p>Interested in software engineering, AI/ML, research-led products or simply exchanging ideas? I'd love to connect.</p><div className="contact-buttons"><a className="btn btn-white" href={linkedin} target="_blank" rel="noreferrer"><FiLinkedin/> Connect on LinkedIn <FiArrowUpRight/></a><a className="btn btn-outline" href={github} target="_blank" rel="noreferrer"><FiGithub/> GitHub</a><a className="btn btn-outline" href="mailto:dharane.segar@gmail.com">Email me <FiArrowUpRight/></a></div></div></section>
   </main>
-  <footer className="site-footer section-wrap"><a className="brand" href="#top">DS<span>.</span></a><span>Designed & built with care by Dharane Segar.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer className="footer wrap"><a className="wordmark" href="#home">D<span>.</span>S</a><p>Designed and developed by Dharane Segar · 2027</p><a href="#home">BACK TO TOP ↑</a></footer>
  </div>;
 }
 export default App;
