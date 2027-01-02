@@ -1,6 +1,6 @@
 import "./style.css";
 import React, { useEffect, useState } from "react";
-import { FiArrowUpRight, FiGithub, FiLinkedin, FiMenu, FiX, FiExternalLink, FiAward, FiBookOpen, FiCode, FiCpu, FiLayers, FiUsers, FiDownload, FiMapPin, FiArrowDown, FiTerminal, FiZap } from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMenu, FiX, FiExternalLink, FiAward, FiBookOpen, FiCode, FiCpu, FiLayers, FiDownload, FiMapPin, FiArrowDown, FiTerminal, FiZap } from "react-icons/fi";
 import portrait from "./Assets/Dharane.png";
 import cv from "./Assets/Dharane Segar CV.pdf";
 import bioMentor from "./Assets/Projects/BioMentor.jpg";
