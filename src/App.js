@@ -6,14 +6,12 @@ import cv from "./Assets/Dharane Segar CV.pdf";
 import bioMentor from "./Assets/Projects/BioMentor.jpg";
 import solarFlare from "./Assets/Projects/SolarFlare.webp";
 import learnHub from "./Assets/Projects/LearnHub.webp";
-import chatbot from "./Assets/Projects/Chatbot.jpg";
 
 const github = "https://github.com/DharaneSegar";
 const linkedin = "https://www.linkedin.com/in/dharane-segar/";
 const projects = [
  {name:"BioMentor",kind:"AI · NLP · Research",image:bioMentor,description:"An AI-powered A/L Biology learning platform that generates multilingual, syllabus-aligned study notes using transformer-based language models. Integrates RAG with FAISS to improve relevance, alongside keyword extraction, adaptive learning features, automated answer evaluation and text-to-speech.",stack:["Python","FastAPI","Hugging Face","Transformers","RAG","FAISS","MongoDB","Docker","GitHub Actions","Azure","gTTS"],url:"https://github.com/DharaneSegar/BioMentor-Summarization-Module"},
  {name:"Solar Flare",kind:"Computer Vision · Virtual Try-On",image:solarFlare,description:"An online optical-store experience featuring camera-based virtual eyewear try-on, applying computer vision and facial landmark alignment to create an interactive shopping journey.",stack:["React","Node.js","OpenCV","MongoDB","Python"],url:"https://github.com/DharaneSegar/Solar-Flare"},
- {name:"CTSE Lecture Chatbot",kind:"Applied AI · RAG",image:chatbot,description:"An AI learning assistant that answers student questions grounded in CTSE lecture materials using semantic retrieval and Gemini 2.0 Flash for context-aware responses.",stack:["Python","Google Colab","Gemini 2.0 Flash","FAISS","RAG"],url:github},
  {name:"LearnHub",kind:"Full-Stack · E-Learning",image:learnHub,description:"A microservices-based e-learning platform covering course management, enrolment, authentication and progress tracking, with modular backend services and responsive frontend components.",stack:["React","Vite","Express.js","MongoDB","Docker Compose"],url:"https://github.com/DharaneSegar/Educational-Platform-for-Online-Learning"},
  {name:"Augmented Reality Nature Explorer",kind:"Augmented Reality · 3D",description:"A marker-based WebAR experience where printed markers launch nature-themed 3D scenes with interactive animations, sound and visual effects.",stack:["A-Frame","AR.js","WebAR","3D","JavaScript"],url:github},
  {name:"iCorner — E-Commerce Platform",kind:"Full-Stack · Web & Mobile",description:"A client-server e-commerce system combining a React web application for administrators, vendors and customer service teams with an Android app for customers, supported by a central C# API.",stack:["React","C# Web API","Android","NoSQL","IIS"],url:github},
